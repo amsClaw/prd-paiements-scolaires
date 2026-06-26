@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD V1 — Relance paiements scolaires WhatsApp</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --green: #16a34a;
+    --yellow: #ca8a04;
+    --red: #dc2626;
+    --blue: #2563eb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: white;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+  }
+  header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  header p { color: #94a3b8; font-size: 1.1rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.75rem;
+  }
+  .badge.warning { background: var(--yellow); }
+  .badge.success { background: var(--green); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  section h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; color: var(--accent); }
+  p, li { margin-bottom: 0.5rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+  th {
+    background: var(--accent-light);
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+  td {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+  }
+  tr:hover td { background: #f1f5f9; }
+  .statut-ajour { color: var(--green); font-weight: 600; }
+  .statut-partiel { color: var(--yellow); font-weight: 600; }
+  .statut-relance { color: var(--red); font-weight: 600; }
+  .box {
+    background: #f1f5f9;
+    border-left: 4px solid var(--accent);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+  }
+  .box.warning { border-left-color: var(--yellow); }
+  .box.info { border-left-color: var(--blue); }
+  .box code {
+    display: block;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+    margin: 1rem 0;
+  }
+  .meta-grid dt { font-weight: 600; color: var(--muted); }
+  .meta-grid dd { margin: 0; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 2rem 0 1rem;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    section { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>📋 PRD V1 — Relance paiements scolaires WhatsApp</h1>
+  <p>Product Requirements Document</p>
+  <span class="badge">Projet : relance-paiements-scolaires-whatsapp</span>
+  <span class="badge warning">V1 · 2026-06-26</span>
+</header>
+
+<!-- DESCRIPTION -->
+<section>
+  <h2>1. Contexte & problème</h2>
+  <p>Beaucoup d'écoles privées suivent encore les frais scolaires avec un mélange de cahiers, fichiers Excel, appels et messages WhatsApp. Le besoin prioritaire n'est pas de remplacer tout le système scolaire, mais de <strong>rendre le suivi paiement → reçu → relance plus clair</strong>.</p>
+  <div class="box info">
+    <strong>Problème :</strong> suivi des paiements et relances parents encore géré sur papier, Excel ou WhatsApp non structuré.
+  </div>
+</section>
+
+<!-- CIBLE -->
+<section>
+  <h2>2. Marché cible</h2>
+  <div class="meta-grid">
+    <dt>Secteur</dt><dd>Éducation / établissements scolaires privés</dd>
+    <dt>Marché</dt><dd>Guinée Conakry & Afrique francophone</dd>
+    <dt>Utilisateurs</dt><dd>Responsables administratifs, directeurs d'école, comptables</dd>
+  </div>
+</section>
+
+<!-- VISION -->
+<section>
+  <h2>3. Vision & proposition de valeur</h2>
+  <div class="box">
+    <strong>Proposition de valeur :</strong><br>
+    J'aide les écoles à suivre les frais scolaires, générer des reçus simples et préparer les relances WhatsApp aux parents sans perdre de temps dans les cahiers et fichiers dispersés.
+  </div>
+  <p><strong>Hypothèse principale :</strong> une école acceptera de tester un outil très simple si la V1 réduit le temps passé à vérifier qui a payé, combien reste dû, et quel message envoyer au parent.</p>
+</section>
+
+<!-- PERIMETRE V1 -->
+<section>
+  <h2>4. Périmètre V1</h2>
+  <h3>✅ Inclus</h3>
+  <ul>
+    <li>Suivi des frais scolaires attendus, payés et restants</li>
+    <li>Tableau de bord avec statut simple : <span class="statut-ajour">à jour</span>, <span class="statut-partiel">partiel</span>, <span class="statut-relance">à relancer</span></li>
+    <li>Reçu simple pour les paiements saisis</li>
+    <li>Message WhatsApp de relance prêt à copier</li>
+    <li>Saisie par classe et par élève</li>
+    <li>Filtrage par statut (à jour / partiel / à relancer)</li>
+  </ul>
+
+  <h3>❌ Exclu (hors V1)</h3>
+  <ul>
+    <li>Gestion complète de l'école (notes, absences, inscriptions, emplois du temps)</li>
+    <li>Envoi automatique WhatsApp (copie manuelle uniquement)</li>
+    <li>Paiement en ligne</li>
+    <li>Multi-établissement</li>
+    <li>Historique des relances envoyées</li>
+    <li>Gestion des frais échelonnés ou récurrents</li>
+  </ul>
+</section>
+
+<!-- FONCTIONNALITES -->
+<section>
+  <h2>5. Fonctionnalités détaillées</h2>
+
+  <h3>5.1 Saisie des paiements</h3>
+  <p>Un responsable peut saisir ou importer :</p>
+  <ul>
+    <li>Nom de l'élève</li>
+    <li>Classe</li>
+    <li>Nom ou téléphone du parent</li>
+    <li>Montant total attendu</li>
+    <li>Montant payé</li>
+    <li>Date du dernier paiement</li>
+    <li>Reste à payer (calculé automatiquement)</li>
+  </ul>
+
+  <h3>5.2 Tableau de suivi</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Élève</th><th>Classe</th><th>Parent</th><th>Attendu</th><th>Payé</th><th>Reste</th><th>Statut</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Mariama Diallo</td><td>6e A</td><td>622 00 00 01</td><td>1 500 000 GNF</td><td>1 000 000 GNF</td><td>500 000 GNF</td><td class="statut-partiel">Partiel</td><td>Copier message</td>
+      </tr>
+      <tr>
+        <td>Fatoumata Sylla</td><td>6e A</td><td>623 00 00 02</td><td>1 500 000 GNF</td><td>1 500 000 GNF</td><td>0 GNF</td><td class="statut-ajour">À jour</td><td>Générer reçu</td>
+      </tr>
+      <tr>
+        <td>Alpha Bah</td><td>6e A</td><td>624 00 00 03</td><td>1 500 000 GNF</td><td>0 GNF</td><td>1 500 000 GNF</td><td class="statut-relance">À relancer</td><td>Copier message</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.3 Règles de statut</h3>
+  <ul>
+    <li><span class="statut-ajour">À jour</span> : reste à payer = 0 GNF</li>
+    <li><span class="statut-partiel">Partiel</span> : montant payé &gt; 0 et reste à payer &gt; 0</li>
+    <li><span class="statut-relance">À relancer</span> : montant payé = 0</li>
+  </ul>
+
+  <h3>5.4 Reçu simple</h3>
+  <p>Généré pour tout paiement saisi, contenant :</p>
+  <ul>
+    <li>Nom de l'élève et classe</li>
+    <li>Montant payé et date du paiement</li>
+    <li>Reste à payer après ce paiement</li>
+    <li>Statut de la scolarité</li>
+  </ul>
+
+  <h3>5.5 Message WhatsApp de relance</h3>
+  <p>Généré automatiquement pour chaque élève en statut "Partiel" ou "À relancer", prêt à être copié :</p>
+  <div class="box">
+    <code>Bonjour {parent}, sauf erreur de notre part, il reste {reste} GNF à régler pour les frais scolaires de {eleve} en classe de {classe}. Merci de vous rapprocher de l'administration.</code>
+  </div>
+</section>
+
+<!-- CRITERES DE SUCCES -->
+<section>
+  <h2>6. Critères de succès</h2>
+  <ul>
+    <li>✅ Un responsable peut saisir une classe, un élève, un montant attendu, un montant payé et un reste à payer</li>
+    <li>✅ Le tableau indique immédiatement les élèves à relancer</li>
+    <li>✅ Un message WhatsApp prêt à copier est généré pour chaque retard</li>
+    <li>✅ Un reçu simple est généré pour chaque paiement saisi</li>
+    <li>✅ Le besoin est validé avec au moins un retour terrain concret</li>
+  </ul>
+</section>
+
+<!-- CHAMPS INDISPENSABLES -->
+<section>
+  <h2>7. Structure de données V1</h2>
+  <table>
+    <thead><tr><th>Champ</th><th>Type</th><th>Obligatoire</th><th>Exemple</th></tr></thead>
+    <tbody>
+      <tr><td>Nom élève</td><td>Texte</td><td>Oui</td><td>Mariama Diallo</td></tr>
+      <tr><td>Classe</td><td>Texte</td><td>Oui</td><td>6e A</td></tr>
+      <tr><td>Parent</td><td>Texte</td><td>Non</td><td>Mme Diallo</td></tr>
+      <tr><td>Téléphone parent</td><td>Texte</td><td>Oui</td><td>622 00 00 01</td></tr>
+      <tr><td>Montant total attendu</td><td>Nombre (GNF)</td><td>Oui</td><td>1 500 000</td></tr>
+      <tr><td>Montant payé</td><td>Nombre (GNF)</td><td>Oui</td><td>1 000 000</td></tr>
+      <tr><td>Reste à payer</td><td>Nombre (calculé)</td><td>Auto</td><td>500 000</td></tr>
+      <tr><td>Date dernier paiement</td><td>Date</td><td>Non</td><td>2026-06-10</td></tr>
+      <tr><td>Statut</td><td>Calculé</td><td>Auto</td><td>Partiel</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CAS DE TEST -->
+<section>
+  <h2>8. Cas de test V1</h2>
+  <p>Test minimal pour valider le flux complet :</p>
+  <ul>
+    <li>1 école fictive</li>
+    <li>1 classe</li>
+    <li>10 élèves maximum</li>
+    <li>1 période de frais scolaire</li>
+    <li>1 montant attendu par élève</li>
+    <li>3 situations visibles : <span class="statut-ajour">à jour</span>, <span class="statut-partiel">partiel</span>, <span class="statut-relance">retard</span></li>
+  </ul>
+  <div class="box warning">
+    <strong>Recommandation :</strong> démarrer avec une classe fictive de 10 lignes, puis remplacer par un vrai fichier dès qu'un contact terrain est disponible.
+  </div>
+</section>
+
+<!-- LIMITES -->
+<section>
+  <h2>9. Limites & risques</h2>
+  <table>
+    <thead><tr><th>Risque</th><th>Impact</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Périmètre trop large</td><td>Ralentissement de l'exécution</td><td>Garder une V1 courte : paiement → reçu → relance</td></tr>
+      <tr><td>Pas d'accès à des données réelles</td><td>Produit déconnecté du terrain</td><td>Tester avec des données fictives, puis valider avec une vraie école</td></tr>
+      <tr><td>Complexité technique inutile</td><td>Retard de livraison</td><td>Choisir le format le plus simple (Excel amélioré, mini app locale ou formulaire web)</td></tr>
+      <tr><td>Manque de retour utilisateur</td><td>Fausses priorités</td><td>Valider avec au moins un retour terrain avant d'ajouter des fonctionnalités</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ROADMAP -->
+<section>
+  <h2>10. Roadmap prévisionnelle</h2>
+  <table>
+    <thead><tr><th>Phase</th><th>Contenu</th><th>Statut</th></tr></thead>
+    <tbody>
+      <tr><td>📋 PRD V1</td><td>Ce document</td><td class="statut-ajour">✅ Validé</td></tr>
+      <tr><td>🔬 Cas de test</td><td>10 lignes fictives pour valider le flux</td><td class="statut-partiel">⏳ En attente</td></tr>
+      <tr><td>🛠️ Maquette / prototype</td><td>Tableau + statut + message WhatsApp copiable</td><td class="statut-relance">❌ À faire</td></tr>
+      <tr><td>🔁 Retour utilisateur</td><td>1 école teste la V1</td><td class="statut-relance">❌ À faire</td></tr>
+      <tr><td>📦 V1 stable</td><td>Après correction du retour terrain</td><td class="statut-relance">❌ À faire</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- DECISIONS -->
+<section>
+  <h2>11. Décisions importantes</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Décision</th></tr></thead>
+    <tbody>
+      <tr><td>2026-06-12</td><td>Projet créé depuis le modèle dashboard amsClaw</td></tr>
+      <tr><td>2026-06-12</td><td>Périmètre V1 limité au flux paiement → reçu → relance WhatsApp</td></tr>
+      <tr><td>2026-06-26</td><td>PRD V1 formalisée en HTML dans ce document</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <p>amsClaw — Projet Relance paiements scolaires WhatsApp · PRD V1 · 2026-06-26</p>
+</footer>
+
+</div>
+</body>
+</html>
